@@ -1,0 +1,68 @@
+{
+  "unkernel": "0.3.0-261211-8c60aa6",
+  "image": {
+    "file": "image/alpine.erofs",
+    "size": 15327232,
+    "sha256": "5a7a169fe40c5cbb64d10fd7e2c6365a8e7f5dace8038a918bd5a9c922d5d14a"
+  },
+  "packages": {
+    "jq": {
+      "file": "packages/jq.tar",
+      "contains": [
+        "jq-1.8.2-r0.apk",
+        "oniguruma-6.9.10-r0.apk"
+      ],
+      "size": 340480,
+      "sha256": "7581586ab59ffd214e06bfc7e5a1914bb07edab32aa5d7085a7f39f56bf4f539"
+    },
+    "tmux": {
+      "file": "packages/tmux.tar",
+      "contains": [
+        "libevent-2.1.13-r0.apk",
+        "tmux-3.7c-r0.apk"
+      ],
+      "size": 690176,
+      "sha256": "0db953c1821db2698bc9d0e1a4667344b19a0c6b32b7acffcf9998572ecec847"
+    },
+    "sqlite": {
+      "file": "packages/sqlite.tar",
+      "contains": [
+        "sqlite-3.54.1-r1.apk"
+      ],
+      "size": 1091072,
+      "sha256": "bdafa0d8982c8d99de0430c42875123b2cd589675b4d6834ac16d00d3624fb64"
+    },
+    "python": {
+      "file": "packages/python.tar",
+      "contains": [
+        "gdbm-1.26-r0.apk",
+        "libbz2-1.0.8-r6.apk",
+        "libffi-3.8.3-r0.apk",
+        "libgcc-15.2.0-r5.apk",
+        "libpanelw-6.6_p20260516-r0.apk",
+        "libstdc++-15.2.0-r5.apk",
+        "mpdecimal-4.0.1-r0.apk",
+        "pyc-3.14.11-r0.apk",
+        "python3-3.14.11-r0.apk",
+        "python3-ndbm-3.14.11-r0.apk",
+        "python3-pyc-3.14.11-r0.apk",
+        "python3-pycache-pyc0-3.14.11-r0.apk",
+        "sqlite-libs-3.54.1-r1.apk",
+        "xz-libs-5.8.5-r0.apk"
+      ],
+      "size": 15339008,
+      "sha256": "763087fe508f979a64f55de44d1c3b7ff426188ff217bccc7e033dd1c0b97cbd"
+    },
+    "vim": {
+      "file": "packages/vim.tar",
+      "contains": [
+        "pixman-0.46.4-r0.apk",
+        "vim-9.2.1547-r0.apk",
+        "vim-common-9.2.1547-r0.apk",
+        "xxd-9.2.1547-r0.apk"
+      ],
+      "size": 10547712,
+      "sha256": "8c5d5477c9fe451bd3981afc17b204a470272a65966dcd5812eaacd0c94b7196"
+    }
+  }
+}
