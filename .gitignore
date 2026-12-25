@@ -1,0 +1,6 @@
+node_modules
+# Built by the Release workflow and committed only to its version tag.
+/image
+/packages
+/index.json
+/SOURCES.md

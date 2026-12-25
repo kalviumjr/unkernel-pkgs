@@ -1,0 +1,40 @@
+# Builds the image and the packages, tests them, and commits them to a new version tag (never to main), which jsDelivr
+# serves. A version is never replaced: jsDelivr keeps the first files it saw for good.
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "The new version, such as 1.0.0"
+        required: true
+permissions:
+  contents: write
+concurrency: release
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: A new version
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::$VERSION is not a version such as 1.0.0"; exit 1; }
+          if git ls-remote --exit-code --tags origin "refs/tags/v$VERSION"; then echo "::error::v$VERSION exists"; exit 1; fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npm test
+      - name: Commit the files to the tag
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f image packages index.json SOURCES.md
+          git commit -qm "v$VERSION: built by run $GITHUB_RUN_ID from $GITHUB_SHA"
+          git tag "v$VERSION"
+          git push origin "refs/tags/v$VERSION"
+          { echo "Published https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@v$VERSION/index.json"; echo '```json'; cat index.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"

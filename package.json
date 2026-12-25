@@ -1,0 +1,10 @@
+{
+  "name": "unkernel-pkgs",
+  "private": true,
+  "type": "module",
+  "description": "A small Alpine image and offline Alpine packages for Linux in the browser on unkernel.",
+  "license": "MIT",
+  "scripts": { "build": "node build.mjs", "test": "node test.mjs" },
+  "dependencies": { "unkernel": "0.3.0-261211-8c60aa6" },
+  "engines": { "node": ">=24" }
+}
